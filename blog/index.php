@@ -42,6 +42,7 @@ $modulos_sistema = [
     <title>Roberto Medeiros | Dev & Blog</title>
     <meta name="description" content="WorkErp: ERP próprio em PHP e MySQL, em produção — estoque, compras, vendas, financeiro e NF-e numa única plataforma.">
     <link rel="canonical" href="https://www.rsmedeirostech.com.br/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Roberto Medeiros | Dev">
@@ -133,9 +134,11 @@ $modulos_sistema = [
     </div>
 
     <p style="color: var(--texto-secundario); margin-top: 20px; line-height: 1.7;">
-        Fora do WorkErp, também venho construindo um sistema de gestão para igrejas em
-        <strong>Laravel</strong> — arquitetura e regras de negócio definidas por mim, aprendendo
-        o framework no processo.
+        Fora do WorkErp, também entreguei outros sistemas em <strong>Laravel</strong> — arquitetura
+        e regras de negócio definidas por mim, aprendendo o framework no processo: um sistema de
+        gestão para igrejas, hoje em uso real por uma comunidade; e um sistema de agenda e
+        atendimento para barbearia, também em uso real no dia a dia. Tem ainda um e-commerce
+        (Mazepa) em desenvolvimento.
     </p>
 
 </section>
