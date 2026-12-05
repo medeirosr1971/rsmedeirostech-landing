@@ -57,7 +57,7 @@ $modulos_sistema = [
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://www.rsmedeirostech.com.br/img/og-cover.png">
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/css/style.css') ?>">
 </head>
 
 <body>
