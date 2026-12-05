@@ -25,12 +25,12 @@ $stack_tecnico = [
 ];
 
 $modulos_sistema = [
-    "Dados Mestres — entidades, produtos, categorias e colaboradores",
-    "Estoque — posição, ajuste e transferência entre depósitos",
-    "Compras — notas de entrada e pedidos de compra",
-    "Comercial — pedidos de venda, ordens de serviço, notas de saída e contas a receber",
-    "Financeiro — contas a pagar e contas a receber",
-    "Fiscal — emissão de NF-e/NFC-e, com CFOP, CST/CSOSN e regras da Reforma Tributária",
+    ["icone" => "users",   "texto" => "Dados Mestres — entidades, produtos, categorias e colaboradores"],
+    ["icone" => "box",     "texto" => "Estoque — posição, ajuste e transferência entre depósitos"],
+    ["icone" => "cart",    "texto" => "Compras — notas de entrada e pedidos de compra"],
+    ["icone" => "file",    "texto" => "Comercial — pedidos de venda, ordens de serviço, notas de saída e contas a receber"],
+    ["icone" => "wallet",  "texto" => "Financeiro — contas a pagar e contas a receber"],
+    ["icone" => "receipt", "texto" => "Fiscal — emissão de NF-e/NFC-e, com CFOP, CST/CSOSN e regras da Reforma Tributária"],
 ];
 ?>
 
@@ -50,13 +50,38 @@ $modulos_sistema = [
     <meta property="og:description" content="Sistema de gestão próprio em PHP e MySQL — estoque, compras, comercial, financeiro e fiscal (NF-e), já em uso real.">
     <meta property="og:url" content="https://www.rsmedeirostech.com.br/">
     <meta property="og:locale" content="pt_BR">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://www.rsmedeirostech.com.br/img/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="WorkErp — um ERP de verdade, rodando em produção">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.rsmedeirostech.com.br/img/og-cover.png">
 
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
+
+<svg style="display:none" aria-hidden="true">
+<defs>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+<symbol id="i-cogs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.9 2.9M16.9 16.9l2.9 2.9M1 12h4M19 12h4M4.2 19.8l2.9-2.9M16.9 7.1l2.9-2.9"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 21V5a2 2 0 0 1 2-2h5l5 2v16"/><path d="M13 21V5"/><circle cx="10.5" cy="12" r="1"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 4 2 12l6 8"/><path d="M16 4l6 8-6 8"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 5v5h5"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6 12 13 2 6"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12l8.73-5.04"/><path d="M12 22.08V12"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2h16v20l-3-2-2 2-2-2-2 2-2-2-2 2-3-2z"/><path d="M8 7h8M8 11h8M8 15h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</defs>
+</svg>
 
 <header>
     <div class="header-content">
@@ -84,21 +109,34 @@ $modulos_sistema = [
 
 <!-- HERO -->
 <section class="hero">
-    <span class="hero-badge"><span class="ponto"></span> Em produção</span>
-    <h2>Um ERP de verdade, rodando em produção</h2>
-    <p>
-        Não é no-code nem template pronto — é código próprio, pensado pra crescer junto com o negócio:
-        estoque, compras, vendas, financeiro e nota fiscal eletrônica num só lugar.
-    </p>
-    <a href="https://workerp.rsmedeirostech.com.br/" target="_blank" class="btn-primary" style="margin-top: 18px;">
-        <i class="fas fa-arrow-up-right-from-square"></i> Acessar o WorkErp
-    </a>
+    <div class="hero-grade">
+        <div>
+            <span class="hero-badge"><span class="ponto"></span> Em produção</span>
+            <h2>Um ERP de verdade, rodando em produção</h2>
+            <p>
+                Não é no-code nem template pronto — é código próprio, pensado pra crescer junto com o negócio:
+                estoque, compras, vendas, financeiro e nota fiscal eletrônica num só lugar.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:22px;">
+                <a href="#sistema" class="btn-primary">
+                    <svg class="ico-svg"><use href="#i-door"/></svg> Quer ver por dentro?
+                </a>
+                <a href="https://workerp.rsmedeirostech.com.br/" target="_blank" class="btn-secundario">
+                    Acessar o WorkErp <svg class="ico-svg"><use href="#i-external"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="hero-print">
+            <div class="hero-print-barra"><span></span><span></span><span></span></div>
+            <img src="img/hero-workerp-login.png" alt="Tela de login do WorkErp, o sistema de gestão em produção" loading="lazy">
+        </div>
+    </div>
 </section>
 
 <!-- Sistema em produção: convite ao WorkErp -->
 <section id="sistema">
 
-    <h2><i class="fas fa-cogs"></i> Conheça o WorkErp</h2>
+    <h2><svg class="ico-svg"><use href="#i-cogs"/></svg> Conheça o WorkErp</h2>
 
     <p style="color: var(--texto-secundario); margin-bottom: 20px; line-height: 1.7;">
         Nenhum módulo aqui é enfeite — é o que roda o dia a dia de negócio de verdade, construído
@@ -110,18 +148,21 @@ $modulos_sistema = [
 
         <?php foreach ($modulos_sistema as $modulo): ?>
             <article class="card">
-                <h3><?= htmlspecialchars($modulo) ?></h3>
+                <div class="icone-card"><svg class="ico-svg"><use href="#i-<?= htmlspecialchars($modulo['icone']) ?>"/></svg></div>
+                <h3><?= htmlspecialchars($modulo['texto']) ?></h3>
             </article>
         <?php endforeach; ?>
 
         <article class="card">
-            <h3><i class="fas fa-door-open"></i> Quer ver por dentro?</h3>
+            <div class="icone-card"><svg class="ico-svg"><use href="#i-door"/></svg></div>
+            <h3>Quer ver por dentro?</h3>
             <p>Posso liberar um acesso de teste para você acompanhar o sistema em uso real.</p>
+            <a href="#contato" class="card-link">Pedir acesso de teste <svg class="ico-svg"><use href="#i-arrow-right"/></svg></a>
         </article>
 
     </div>
 
-    <h2 style="margin-top:30px;"><i class="fas fa-layer-group"></i> Como foi construído</h2>
+    <h2 style="margin-top:30px;"><svg class="ico-svg"><use href="#i-layers"/></svg> Como foi construído</h2>
 
     <div class="cards">
 
@@ -146,7 +187,7 @@ $modulos_sistema = [
 <!-- SERVIÇOS EXISTENTES -->
 <section id="servicos">
 
-    <h2><i class="fas fa-code"></i> Serviços</h2>
+    <h2><svg class="ico-svg"><use href="#i-code"/></svg> Serviços</h2>
 
     <div class="cards">
 
@@ -154,8 +195,10 @@ $modulos_sistema = [
 
             <?php foreach ($meus_servicos as $item): ?>
                 <article class="card">
+                    <div class="icone-card"><svg class="ico-svg"><use href="#i-check"/></svg></div>
                     <h3><?= htmlspecialchars($item['titulo']) ?></h3>
                     <p><?= htmlspecialchars($item['descricao']) ?></p>
+                    <a href="https://wa.me/5542991656130" target="_blank" class="card-link">Conversar sobre isso <svg class="ico-svg"><use href="#i-whatsapp"/></svg></a>
                 </article>
             <?php endforeach; ?>
 
@@ -170,7 +213,7 @@ $modulos_sistema = [
 <!-- EXPERIÊNCIA -->
 <section id="experiencia">
 
-    <h2><i class="fas fa-history"></i> Experiência</h2>
+    <h2><svg class="ico-svg"><use href="#i-history"/></svg> Experiência</h2>
 
     <div class="timeline">
 
@@ -218,7 +261,7 @@ $modulos_sistema = [
 <!-- CONTATO -->
 <section id="contato" class="contact">
 
-    <h2><i class="fas fa-envelope"></i> Vamos Conversar?</h2>
+    <h2><svg class="ico-svg"><use href="#i-mail"/></svg> Vamos Conversar?</h2>
 
     <p style="color: var(--texto-secundario); margin-bottom: 20px;">
         Quer testar o WorkErp, sugerir uma funcionalidade ou conversar sobre um sistema para o seu negócio? Me chama.
@@ -254,7 +297,7 @@ $modulos_sistema = [
 </main>
 
 <a href="https://wa.me/5542991656130" class="whatsapp-btn" target="_blank" aria-label="Falar no WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+    <svg class="ico-svg"><use href="#i-whatsapp"/></svg>
 </a>
 
 <footer>
@@ -265,6 +308,11 @@ $modulos_sistema = [
 function toggleMenu() {
     document.getElementById('menu').classList.toggle('open');
 }
+document.querySelectorAll('#menu a').forEach(function (link) {
+    link.addEventListener('click', function () {
+        document.getElementById('menu').classList.remove('open');
+    });
+});
 </script>
 
 </body>
