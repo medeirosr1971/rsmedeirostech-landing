@@ -28,6 +28,18 @@ try {
 // Criamos uma função para não repetir a lógica em vários lugares (DRY)
 // DRY = Don't Repeat Yourself — princípio fundamental de código limpo
 // =============================================================================
+/**
+ * Texto do banco pronto para o HTML (proteção XSS).
+ * Mensagens antigas foram gravadas já convertidas em entidades ("&#13;&#10;",
+ * "&#39;"...); o html_entity_decode desfaz isso antes de escapar, para elas
+ * aparecerem certas também. Nas novas (gravadas como digitadas) não muda nada.
+ */
+function texto_seguro(?string $texto): string
+{
+    $texto = html_entity_decode((string) $texto, ENT_QUOTES | ENT_HTML401, 'UTF-8');
+    return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
+}
+
 function formatar_data(string $data_raw): string
 {
     // strtotime() converte string de data para timestamp Unix (número inteiro)
@@ -198,7 +210,7 @@ function formatar_data(string $data_raw): string
                              ENT_QUOTES: trata aspas simples e duplas
                              'UTF-8': especifica o charset para evitar problemas de encoding -->
                         <span class="msg-remetente">
-                            <?php echo htmlspecialchars($msg['nome'], ENT_QUOTES, 'UTF-8'); ?>
+                            <?php echo texto_seguro($msg['nome']); ?>
                         </span>
                         <span class="msg-email">
                             (<?php echo htmlspecialchars($msg['email'], ENT_QUOTES, 'UTF-8'); ?>)
@@ -214,7 +226,7 @@ function formatar_data(string $data_raw): string
                      qualquer espaço ou quebra do código HTML apareceria na tela.
                      Sem nl2br(): o pre-wrap já mostra as quebras de linha digitadas
                      (com os dois juntos, cada quebra aparecia em dobro). -->
-                <div class="msg-texto"><?php echo htmlspecialchars($msg['mensagem'], ENT_QUOTES, 'UTF-8'); ?></div>
+                <div class="msg-texto"><?php echo texto_seguro($msg['mensagem']); ?></div>
 
             </div>
         <?php endforeach; ?>

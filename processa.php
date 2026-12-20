@@ -45,9 +45,12 @@ if (!empty($_POST['url_check'])) {
 // filter_input(): função nativa do PHP para capturar e tratar dados externos
 // Nunca use $_POST['campo'] diretamente sem tratar — porta aberta para ataques XSS
 
-// FILTER_SANITIZE_SPECIAL_CHARS: converte <, >, &, aspas em entidades HTML seguras
-$nome     = filter_input(INPUT_POST, 'nome',     FILTER_SANITIZE_SPECIAL_CHARS);
-$mensagem = filter_input(INPUT_POST, 'mensagem', FILTER_SANITIZE_SPECIAL_CHARS);
+// Texto gravado como foi digitado: a proteção XSS é feita na EXIBIÇÃO
+// (htmlspecialchars em mensagens.php e no e-mail). Antes era gravado com
+// FILTER_SANITIZE_SPECIAL_CHARS, que transformava quebra de linha em "&#13;&#10;"
+// e apóstrofo em "&#39;" no banco — e o painel mostrava esses códigos na tela.
+$nome     = trim((string) filter_input(INPUT_POST, 'nome',     FILTER_UNSAFE_RAW));
+$mensagem = trim((string) filter_input(INPUT_POST, 'mensagem', FILTER_UNSAFE_RAW));
 
 // FILTER_VALIDATE_EMAIL: além de limpar, valida o formato. Retorna false se inválido.
 $email    = filter_input(INPUT_POST, 'email',    FILTER_VALIDATE_EMAIL);

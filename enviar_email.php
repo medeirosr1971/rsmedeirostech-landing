@@ -58,7 +58,12 @@ function notificar_novo_contato(string $nome, string $email, string $mensagem): 
         $mail->Subject = "Novo contato pelo site — {$nome}";
 
         $data_hora = date('d/m/Y \à\s H:i');
-        $mensagem_html = nl2br(htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8'));
+        // Texto chega como foi digitado: escapa aqui para o HTML do e-mail.
+        // Sem nl2br(): o parágrafo já usa white-space:pre-wrap (com os dois, a
+        // quebra de linha saía em dobro).
+        $nome_html     = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8');
+        $email_html    = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+        $mensagem_html = htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8');
 
         $mail->Body = <<<HTML
             <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto;">
@@ -68,11 +73,11 @@ function notificar_novo_contato(string $nome, string $email, string $mensagem): 
                 <table style="width:100%; border-collapse: collapse; margin: 16px 0;">
                     <tr>
                         <td style="padding:8px 0; color:#2c3e50; font-weight:bold; width:90px;">Nome</td>
-                        <td style="padding:8px 0; color:#4a5568;">{$nome}</td>
+                        <td style="padding:8px 0; color:#4a5568;">{$nome_html}</td>
                     </tr>
                     <tr>
                         <td style="padding:8px 0; color:#2c3e50; font-weight:bold;">E-mail</td>
-                        <td style="padding:8px 0; color:#4a5568;">{$email}</td>
+                        <td style="padding:8px 0; color:#4a5568;">{$email_html}</td>
                     </tr>
                 </table>
 
@@ -82,7 +87,7 @@ function notificar_novo_contato(string $nome, string $email, string $mensagem): 
 
                 <p style="color:#a0aec0; font-size:12px; margin-top:24px;">
                     Esta mensagem já está salva no banco de dados (tabela contatos).
-                    Este e-mail é só um aviso — responda direto para {$email}.
+                    Este e-mail é só um aviso — responda direto para {$email_html}.
                 </p>
             </div>
         HTML;
