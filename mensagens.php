@@ -210,11 +210,11 @@ function formatar_data(string $data_raw): string
                     </span>
                 </div>
 
-                <div class="msg-texto">
-                    <!-- nl2br(): converte \n (quebra de linha) em <br> HTML
-                         Combinado com white-space: pre-wrap no CSS, preserva a formatação -->
-                    <?php echo nl2br(htmlspecialchars($msg['mensagem'], ENT_QUOTES, 'UTF-8')); ?>
-                </div>
+                <!-- O texto fica colado nas tags da div: com white-space: pre-wrap no CSS,
+                     qualquer espaço ou quebra do código HTML apareceria na tela.
+                     Sem nl2br(): o pre-wrap já mostra as quebras de linha digitadas
+                     (com os dois juntos, cada quebra aparecia em dobro). -->
+                <div class="msg-texto"><?php echo htmlspecialchars($msg['mensagem'], ENT_QUOTES, 'UTF-8'); ?></div>
 
             </div>
         <?php endforeach; ?>

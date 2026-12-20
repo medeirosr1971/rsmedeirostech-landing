@@ -13,3 +13,8 @@
 Thumbs.db
 .DS_Store
 *.log
+
+# Cópia local só para pré-visualizar (o original é blog/index.php)
+/index.php
+/config.php
+.playwright-mcp/
