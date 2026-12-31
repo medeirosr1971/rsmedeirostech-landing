@@ -41,12 +41,12 @@ $projetos = [
         'titulo'  => 'WorkErp',
         'status'  => 'implantacao',
         'rotulo'  => 'Em implantação',
-        'texto'   => 'ERP próprio, em produção: estoque, compras, comercial, financeiro e fiscal com NF-e/NFC-e. Implantação na mercearia da família em andamento.',
+        'texto'   => 'ERP próprio, em produção: estoque, compras, comercial, financeiro e fiscal com NF-e/NFC-e. Tem demonstração aberta, com dados fictícios. Implantação na mercearia da família em andamento.',
         'stack'   => 'PHP puro (MVC) · MySQL · PDO',
         'imagem'  => 'img/projeto-workerp.jpg',
-        'alt'     => 'Tela de acesso do WorkErp',
-        'link'    => '#workerp',
-        'chamada' => 'Ver os módulos',
+        'alt'     => 'Tela de acesso da demonstração do WorkErp',
+        'link'    => 'https://workerp.rsmedeirostech.com.br/',
+        'chamada' => 'Testar a demonstração',
     ],
     [
         'titulo'  => 'Mazepa',
@@ -72,10 +72,10 @@ $numeros = [
 $modulos_sistema = [
     ['titulo' => 'Dados mestres', 'texto' => 'Entidades, produtos, categorias e colaboradores.'],
     ['titulo' => 'Estoque',       'texto' => 'Posição, ajuste e transferência entre depósitos, com custo médio.'],
-    ['titulo' => 'Compras',       'texto' => 'Notas de entrada e pedidos de compra.'],
-    ['titulo' => 'Comercial',     'texto' => 'Pedidos de venda com aviso de chegada, ordens de serviço e notas de saída.'],
-    ['titulo' => 'Financeiro',    'texto' => 'Contas a pagar e a receber.'],
-    ['titulo' => 'Fiscal',        'texto' => 'NF-e/NFC-e com CFOP, CST/CSOSN e Reforma Tributária (CBS/IBS).'],
+    ['titulo' => 'Compras',       'texto' => 'Notas de entrada com importação do XML, solicitações, cotação, pedidos de compra e frete CIF/FOB.'],
+    ['titulo' => 'Comercial',     'texto' => 'Pedidos de venda com aviso de chegada, venda de balcão, ordens de serviço e notas de saída.'],
+    ['titulo' => 'Financeiro',    'texto' => 'Contas a pagar e a receber com parcelas e baixas parciais, fluxo de caixa e painel de BI.'],
+    ['titulo' => 'Fiscal',        'texto' => 'NF-e/NFC-e com CFOP, CST/CSOSN, frete e transporte, e Reforma Tributária (CBS/IBS).'],
 ];
 
 $stack_tecnico = [
@@ -98,7 +98,7 @@ $trajetoria = [
     ['ano' => '2014', 'texto' => 'Tecnólogo em Sistemas para Internet (União/Unopar)'],
     ['ano' => '2020', 'texto' => 'Começa o WorkErp, estudando PHP orientado a objetos'],
     ['ano' => '2025', 'texto' => 'Infraestrutura Linux: servidores e redes locais'],
-    ['ano' => '2026', 'texto' => 'WorkErp em produção; barbearia, igreja e Mazepa no ar'],
+    ['ano' => '2026', 'texto' => 'WorkErp v1.2.0 em produção, com demonstração aberta; barbearia, igreja e Mazepa no ar'],
 ];
 
 function e($valor) {
@@ -184,13 +184,13 @@ $envio = $_GET['envio'] ?? null;
                 <div class="hero-botoes">
                     <a href="#workerp" class="btn btn-primario">Conheça o WorkErp</a>
                     <a href="https://workerp.rsmedeirostech.com.br/" target="_blank" rel="noopener" class="btn btn-contorno">
-                        Acessar o sistema <svg class="ico ico-sm"><use href="#i-external"/></svg>
+                        Testar a demonstração <svg class="ico ico-sm"><use href="#i-external"/></svg>
                     </a>
                 </div>
             </div>
             <div class="hero-print">
                 <div class="hero-print-barra"><span></span><span></span><span></span></div>
-                <img src="img/hero-workerp-v110.jpg" alt="WorkErp v1.1.0, o sistema de gestão em produção" width="1211" height="757">
+                <img src="img/hero-workerp-v120.jpg" alt="Tela inicial do WorkErp v1.2.0 na demonstração, com dados fictícios" width="1280" height="800">
             </div>
         </div>
     </div>
@@ -262,8 +262,8 @@ $envio = $_GET['envio'] ?? null;
             </div>
             <div class="teste">
                 <h3>Quer ver por dentro?</h3>
-                <p>Libero um acesso de teste para você navegar pelo sistema.</p>
-                <a href="#contato" class="btn btn-branco">Pedir acesso de teste</a>
+                <p>A demonstração já abre com o acesso preenchido. Os dados são fictícios e voltam ao original todo dia; nenhuma nota é enviada à SEFAZ.</p>
+                <a href="https://workerp.rsmedeirostech.com.br/" target="_blank" rel="noopener" class="btn btn-branco">Abrir a demonstração</a>
             </div>
         </div>
     </div>
